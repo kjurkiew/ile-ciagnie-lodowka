@@ -1,0 +1,42 @@
+# Klucze i dane dostępowe
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+.npmrc
+.netrc
+.git-credentials
+credentials*
+secrets*
+service-account*.json
+
+# Notatki robocze, w repo zostaje tylko README
+*.md
+!README.md
+.zakazane
+*.local
+*.local.*
+
+# System i edytory
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Pliki tymczasowe, kopie i logi
+node_modules/
+dist/
+tmp/
+.wrangler/
+*.log
+*.bak
+*.zip
+*.wav

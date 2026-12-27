@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Zatrzymuje push, gdy w wysyłanych commitach są klucze, zakazane pliki albo zły opis commita.
+set -uo pipefail
+zero=0000000000000000000000000000000000000000
+klucze='-----BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|glpat-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9_-]{20,}|[sr]k_live_[A-Za-z0-9]{16,}|xox[abprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}|(password|passwd|haslo|secret|token|api[_-]?key)["'"'"' ]*[:=] *["'"'"'][^"'"'"' ]{8,}|[a-z]+://[^/ :"]+:[^/ @"]+@'
+pliki='(^|/)(\.env(\..+)?|\.npmrc|\.netrc|\.git-credentials|id_(rsa|ed25519).*|credentials.*|secrets.*|.*\.(pem|key|p12|pfx|jks|keystore))$'
+opis='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]+\))?!?: .+'
+zle=0
+blad(){ echo "STOP: $*" >&2; zle=1; }
+
+while read -r _ lokalny _ zdalny; do
+  [ "$lokalny" = "$zero" ] && continue
+  if [ "$zdalny" = "$zero" ]; then nowe=$(git rev-list "$lokalny" --not --remotes); else nowe=$(git rev-list "$zdalny..$lokalny"); fi
+  for c in $nowe; do
+    k=${c:0:7}
+    git log -1 --format=%s "$c" | grep -qE "$opis" || blad "$k: opis niezgodny z Conventional Commits"
+    git show --format= --name-only --diff-filter=AM "$c" | grep -E "$pliki" | grep -v '\.env\.example$' && blad "$k: plik, którego nie wolno wysłać"
+    git show --format= "$c" | grep -a '^+' | grep -aqiE -e "$klucze" && blad "$k: wygląda na klucz lub hasło"
+    if [ -s .zakazane ]; then
+      { git log -1 --format='%an %ae %cn %ce %B' "$c"; git show --format= --text "$c" | grep -a '^+'; } | grep -aqiEf .zakazane && blad "$k: zakazane słowo"
+    fi
+  done
+done
+[ $zle = 0 ] && echo "Kontrola przed pushem: czysto."
+exit $zle
