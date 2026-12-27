@@ -30,7 +30,7 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 .gora{background:var(--sciana)}
 header{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;justify-content:space-between;padding-block:14px 0}
 header b{font-family:Adventor,sans-serif;font-size:18px;letter-spacing:-.01em}
-header nav{display:flex;gap:2px 18px;overflow-x:auto}header nav a{flex:none;padding:9px 0;font-size:15px;text-decoration:none}header nav a:hover{text-decoration:underline}
+header nav{display:flex;gap:2px 18px;overflow-x:auto;scrollbar-width:none}header nav a{flex:none;padding:9px 0;font-size:15px;text-decoration:none}header nav a:hover{text-decoration:underline}
 .pyt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-block:clamp(20px,3vw,38px) 22px}
 .pyt label{font-weight:600;display:block;margin-bottom:6px}
 #q{font-size:20px;min-height:54px;border-width:2px;border-color:var(--ink)}
@@ -40,7 +40,7 @@ header nav{display:flex;gap:2px 18px;overflow-x:auto}header nav a{flex:none;padd
 #kuchnia{display:block;width:100%;height:clamp(300px,46vh,430px)}
 .beben{transition:transform .8s cubic-bezier(.3,.9,.3,1)}
 .tarcza{animation:krec var(--obr,4s) linear infinite}@keyframes krec{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
-@media(max-width:760px){.pyt{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:14px 12px}header{padding-top:8px}header nav{width:100%;margin-block:-4px;mask-image:linear-gradient(90deg,#000 88%,#0000)}h1{font-size:29px}.pyt{gap:10px;padding-block:8px 6px}.prz{flex-wrap:nowrap;overflow-x:auto;margin-right:max(-18px,-4vw)}.prz button{flex:none}#kuchnia{height:270px}#kalkulator{padding-top:26px}}
+@media(max-width:760px){.pyt{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:14px 12px}header{padding-top:8px}header nav{width:100%;margin-block:-4px;mask-image:linear-gradient(90deg,#000 88%,#0000)}h1{font-size:29px}.pyt{gap:10px;padding-block:8px 6px}.prz{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:max(-18px,-4vw)}.prz button{flex:none}#kuchnia{height:270px}#kalkulator{padding-top:26px}}
 </style>
 <div class="gora"><div class="w">
 <header><b>Ile ciągnie lodówka</b><nav><a href="#kalkulator">Kalkulator</a><a href="#film">Film</a><a href="#mielec">Mielec</a><a href="#roczniki">Roczniki</a><a href="#tabliczka">Skąd wziąć dane</a><a href="#liczby">Źródła</a></nav></header>
